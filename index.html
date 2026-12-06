@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🀄 楚漢記憶大對決 - 謀士鬥嘴版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🀄 楚漢記憶大對決</h1>
+
+        <!-- 遊戲設定區 -->
+        <div id="setup-panel" class="panel">
+            <div class="setting-row">
+                <div class="setting-group">
+                    <label>👥 遊玩人數：</label>
+                    <select id="player-count">
+                        <option value="1">🧘 1 人修煉 (計時挑戰稱號)</option>
+                        <option value="2" selected>⚔️ 2 人對決 (1VS1)</option>
+                        <option value="3">🔥 3 人混戰</option>
+                        <option value="4">👑 4 人大亂鬥</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>🧩 配對規則：</label>
+                    <select id="match-rule">
+                        <option value="exact">規則1：同色同子 (如：紅帥配紅帥)</option>
+                        <option value="any-color-same-piece">規則2：異色同子 或 同色同子 (如：帥配將、帥配帥皆可)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>📐 棋盤規模：</label>
+                    <select id="board-size">
+                        <option value="64">標準局：64 隻棋 (8x8)</option>
+                        <option value="128">大師局：128 隻棋 (16x8)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 玩家選擇謀士頭像區 -->
+            <div id="avatar-setup-area">
+                <h3>🎭 請選擇出戰謀士（點擊頭像切換角色）：</h3>
+                <div id="player-selectors" class="player-selectors"></div>
+            </div>
+
+            <button id="start-btn" class="btn primary">🚀 鳴鼓開戰</button>
+        </div>
+
+        <!-- 遊戲狀態列 -->
+        <div id="status-bar" class="hidden">
+            <div id="solo-stats">⏱️ 耗時：<span id="timer">0</span> 秒</div>
+            <div id="multi-stats" class="player-scores hidden"></div>
+            <button id="quit-btn" class="btn small">鳴金收兵</button>
+        </div>
+
+        <!-- 楚漢謀士鬥嘴舞台 (對白氣泡區) -->
+        <div id="banter-stage" class="banter-stage hidden">
+            <div id="banter-avatar" class="banter-avatar"></div>
+            <div class="banter-bubble">
+                <div id="banter-speaker" class="banter-speaker">張良</div>
+                <div id="banter-text" class="banter-text">運籌帷幄之中，決勝千里之外，請賜教！</div>
+            </div>
+        </div>
+
+        <!-- 棋盤容器 -->
+        <div id="game-board" class="board-64"></div>
+
+        <!-- 排行榜與稱號說明 -->
+        <div class="panel leaderboard-panel">
+            <h2>🏆 單人記憶達人排行榜 & 稱號</h2>
+            <div class="rank-guide">
+                <span>⚡ 50秒內：<b>記憶神人</b></span> | 
+                <span>🧠 100秒內：<b>記憶達人</b></span> | 
+                <span>👍 300秒內：<b>過目不忘</b></span> | 
+                <span>🐟 1200秒以上：<b>金魚(善忘)</b></span>
+            </div>
+            <ul id="leaderboard-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

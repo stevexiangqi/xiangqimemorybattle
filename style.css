@@ -1,0 +1,90 @@
+* { box-sizing: border-box; font-family: "Microsoft JhengHei", sans-serif; }
+body { background: #f4ebd9; color: #333; margin: 0; padding: 15px; text-align: center; }
+.container { max-width: 1100px; margin: 0 auto; }
+h1 { color: #8b261d; margin-bottom: 15px; text-shadow: 1px 1px 0 #fff; }
+
+.panel { background: #fffdf8; border: 2px solid #d4b886; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+.setting-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 15px; }
+.setting-group { font-size: 1.05rem; }
+select { padding: 8px 12px; font-size: 1rem; border-radius: 6px; border: 1px solid #bca06d; max-width: 100%; }
+
+/* 謀士選擇卡片 */
+#avatar-setup-area h3 { margin: 10px 0; color: #5c3a21; font-size: 1.1rem; }
+.player-selectors { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 15px; }
+.player-card {
+    background: #fcf6e8; border: 2px solid #d4b886; border-radius: 10px; padding: 12px; width: 155px;
+    cursor: pointer; transition: 0.2s; user-select: none;
+}
+.player-card:hover { transform: translateY(-3px); border-color: #b22222; box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
+.player-card .p-label { font-size: 0.85rem; color: #777; font-weight: bold; margin-bottom: 5px; }
+.player-card .char-name { font-size: 1.15rem; font-weight: bold; color: #8b261d; margin-top: 5px; }
+.player-card .char-tag { font-size: 0.8rem; color: #555; }
+.avatar-svg { width: 70px; height: 70px; margin: 0 auto; display: block; }
+
+.btn { padding: 10px 26px; font-size: 1.15rem; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.btn.primary { background: #b22222; color: white; }
+.btn.primary:hover { background: #8b1a1a; }
+.btn.small { padding: 6px 12px; font-size: 0.9rem; background: #666; color: white; }
+
+.hidden { display: none !important; }
+
+/* 狀態列 */
+#status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #3b2818; color: #fff; padding: 10px 18px; border-radius: 8px; margin-bottom: 12px; }
+.player-scores { display: flex; flex-wrap: wrap; gap: 10px; }
+.player-badge { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; background: rgba(255,255,255,0.12); transition: 0.2s; font-size: 0.95rem; }
+.player-badge svg { width: 28px; height: 28px; }
+.player-badge.active-turn { background: #e67e22; font-weight: bold; transform: scale(1.06); box-shadow: 0 0 10px rgba(230,126,34,0.9); }
+
+/* 楚漢謀士鬥嘴氣泡區 */
+.banter-stage {
+    display: flex; align-items: center; justify-content: center; gap: 15px;
+    background: #fff8e7; border: 2px solid #c89d54; border-radius: 12px;
+    padding: 10px 20px; margin: 0 auto 15px; max-width: 750px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.banter-avatar svg { width: 64px; height: 64px; }
+.banter-bubble {
+    position: relative; background: #ffffff; border: 2px solid #8b261d;
+    border-radius: 12px; padding: 10px 16px; text-align: left; flex: 1;
+}
+.banter-bubble::before {
+    content: ""; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+    border-width: 8px 12px 8px 0; border-style: solid; border-color: transparent #8b261d transparent transparent;
+}
+.banter-speaker { font-weight: bold; color: #8b261d; font-size: 0.95rem; margin-bottom: 3px; }
+.banter-text { font-size: 1.05rem; color: #222; font-weight: 500; }
+
+/* 動畫效果 */
+@keyframes popBounce {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+.pop-anim { animation: popBounce 0.3s ease; }
+
+/* 棋盤網格 */
+#game-board { display: grid; gap: 6px; justify-content: center; margin: 0 auto 20px; width: 100%; overflow-x: auto; }
+.board-64 { grid-template-columns: repeat(8, minmax(38px, 64px)); }
+.board-128 { grid-template-columns: repeat(16, minmax(32px, 50px)); }
+
+.tile { width: 100%; aspect-ratio: 1; perspective: 600px; cursor: pointer; }
+.tile-inner { width: 100%; height: 100%; position: relative; transition: transform 0.35s; transform-style: preserve-3d; }
+.tile.flipped .tile-inner, .tile.matched .tile-inner { transform: rotateY(180deg); }
+
+.tile-front, .tile-back {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.25); user-select: none;
+}
+.tile-front { background: radial-gradient(#c88a4b, #9c622b); border: 2px solid #754519; color: #f4ebd9; font-size: 1rem; }
+.tile-front::after { content: "棋"; opacity: 0.45; }
+.tile-back { background: #fdf3dc; border: 2px solid #b5894c; transform: rotateY(180deg); font-size: 1.5rem; }
+.board-128 .tile-back { font-size: 1.15rem; }
+.red-piece { color: #c0392b; border-color: #c0392b; }
+.black-piece { color: #2c3e50; border-color: #2c3e50; }
+.tile.matched { opacity: 0.4; cursor: default; }
+
+/* 排行榜 */
+.rank-guide { font-size: 0.9rem; color: #666; margin-bottom: 12px; line-height: 1.6; }
+#leaderboard-list { list-style: none; padding: 0; max-width: 550px; margin: 0 auto; text-align: left; }
+#leaderboard-list li { padding: 8px 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
